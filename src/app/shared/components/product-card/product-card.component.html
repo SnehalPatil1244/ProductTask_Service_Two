@@ -1,0 +1,22 @@
+<ng-container *ngIf="productArr.length > 0; else noprd">
+    <mat-card *ngFor="let prd of productArr; trackBy:trackbyfun" class="mt-3">
+        <mat-card-title>
+            <h1>{{prd.pName}}</h1>
+        </mat-card-title>
+        <mat-card-content>
+            <p>{{prd.Pdetail}}</p>
+            <strong>{{prd.pStatus}}</strong>
+        </mat-card-content>
+        <mat-card-actions class="d-flex justify-content-between">
+            <button (click)="onpstatuschange(prd.pId, ProductEnum.Inprogress)" mat-raised-button
+                color="primary">InProgress</button>
+            <button (click)="onpstatuschange(prd.pId, ProductEnum.Dispatch)" mat-raised-button
+                color="accent">Dispatch</button>
+            <button (click)="onpstatuschange(prd.pId, ProductEnum.Delivered)" mat-raised-button
+                color="warn">Delivered</button>
+        </mat-card-actions>
+    </mat-card>
+</ng-container>
+<ng-template #noprd>
+    <p class="alert alert-info">No product is adde yet!!!</p>
+</ng-template>
